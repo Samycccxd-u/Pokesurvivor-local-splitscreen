@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 470px; font-family: Arial, sans-serif; font-size: 13px; margin: 12px; }
+    h3 { margin: 0 0 10px; }
+    .jugador { border: 1px solid #bbb; border-radius: 6px; padding: 6px 8px; margin: 8px 0; }
+    .jugador b { display: block; margin-bottom: 4px; }
+    .fila { display: flex; gap: 4px; margin: 4px 0; }
+    .tecla { flex: 1; padding: 5px 1px; font-size: 12px; cursor: pointer; }
+    .tecla.esperando { background: #ffd54a; }
+    #aviso { color: #c00; min-height: 18px; font-size: 12px; }
+    #abrir { width: 100%; padding: 10px; font-size: 15px; margin-top: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Pantalla dividida</h3>
+  <label>Jugadores:
+    <select id="jugadores"><option>2</option><option>3</option><option>4</option></select>
+  </label>
+  <p>Pulsa un botón y luego la tecla que quieras. H1 a H6 son las habilidades (las teclas 1 a 6 del juego).</p>
+  <div id="filas"></div>
+  <div id="aviso"></div>
+  <button id="abrir">Abrir pantalla dividida</button>
+  <script src="popup.js"></script>
+</body>
+</html>

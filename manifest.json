@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "PokeSurvivor Pantalla Dividida",
+  "version": "0.4",
+  "description": "Pantalla dividida local para PokéSurvivor",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "permissions": ["tabs", "storage"],
+  "host_permissions": ["https://pokesurvivor.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://pokesurvivor.com/*"],
+      "js": ["aislar.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://pokesurvivor.com/*"],
+      "js": ["teclas.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://pokesurvivor.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
